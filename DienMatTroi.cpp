@@ -26,7 +26,14 @@ DienMatTroi::~DienMatTroi(){}
 void DienMatTroi::nhap() {
     NguonDien::nhap();
     cout << "  Nhap cong suat (kW): "; cin >> congSuat;
-    cout << "  Nhap hieu suat (0.0 - 1.0): "; cin >> hieuSuat;
+    do
+    {
+        cout << "  Nhap hieu suat (0.0 - 1.0): "; 
+        cin >> hieuSuat;
+        if (hieuSuat >= 1.0 || hieuSuat <= 0.0){
+            cout << "Nhap lai!" << endl;
+        }
+    } while (hieuSuat >= 1.0 || hieuSuat <= 0.0);
     cout << "  Nhap dien tich pin (m2): "; cin >> dienTichPin;
 }
 
